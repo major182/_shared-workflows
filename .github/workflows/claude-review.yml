@@ -77,7 +77,13 @@ jobs:
 
             ## 出力
             指摘はすべて 1 つのコメントにまとめ、次のコマンドで投稿する（前回のコメントを上書きする）。
-            `gh pr comment <PR> --edit-last --create-if-none --body "<本文>"`
+            本文は必ず、引用符付きのヒアドキュメント（<<'EOF'）で渡す。`--body "<本文>"` は使わない
+            （本文のバッククォートや $ がシェルの展開と見なされ、投稿が許可されずに止まるため）。
+            ```
+            gh pr comment <PR> --edit-last --create-if-none --body-file - <<'EOF'
+            <本文>
+            EOF
+            ```
             本文の形式（日本語。指摘のない重要度の見出しは省く）：
 
             <!-- claude-review -->
